@@ -17,6 +17,8 @@ ssh "$REMOTE" mkdir -p "$SRC"
 rsync -avhR --partial --info=progress2 "$@" \
     "$SRC/./mytime_sb_periphery/docker-compose.yml" \
     "$SRC/./mytime_sb_periphery/README.md" \
+    "$SRC/./mytime_sb_periphery/searxng/settings.yml" \
+    "$SRC/./mytime_sb_periphery/searxng/setup.sh" \
     "$SRC/./mytime_sb_periphery/valhalla/custom_files/valhalla.json" \
     "$SRC/./mytime_sb_periphery/valhalla/custom_files/valhalla_tiles.tar" \
     "$SRC/./mytime_sb_periphery/valhalla/custom_files/admins.sqlite" \

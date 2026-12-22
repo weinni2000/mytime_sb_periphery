@@ -3,6 +3,8 @@ valhalla/custom_files/
 valhalla/custom_files.previous/
 valhalla/downloads/
 valhalla/build/
+# SearXNG secret (searxng/setup.sh).
+searxng/searxng.env
 # Registry images and users.
 registry/data/
 registry/auth/

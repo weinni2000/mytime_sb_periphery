@@ -1,6 +1,12 @@
 # Server only (untracked): prod Odoo reaches Valhalla as http://valhalla:8002
-# on its compose network, without publishing the port.
+# and SearXNG as http://searxng:8080 on its compose network, without
+# publishing the ports.
 services:
+  searxng:
+    networks:
+      default:
+      schwarzes-brett-prod:
+        aliases: [searxng]
   valhalla:
     networks:
       default:

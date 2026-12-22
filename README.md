@@ -115,6 +115,36 @@ Odoo uses the server through the system parameters
 and `bulletin_board_isochrone.provider` = `valhalla`. With the neighbouring
 countries included, set `bulletin_board_isochrone.border_hint` = `0`.
 
+## SearXNG (web search of the Flyer Loader)
+
+Self-hosted meta search engine ([SearXNG](https://docs.searxng.org/)) for
+the web search of the Odoo addon `bulletin_board_flyer_loader` (finding an
+event's flyer, the artists' and organisers' sites). It replaces the paid
+Google Search grounding of the AI proxy: searches cost nothing.
+
+```bash
+searxng/setup.sh                    # once: random secret in searxng/searxng.env
+docker compose up -d searxng
+curl "http://127.0.0.1:8888/search?q=test&format=json"
+```
+
+- Settings: `searxng/settings.yml` (only the differences to SearXNG's
+  defaults: JSON format on, German results, limiter off, contact URL for the
+  Wikipedia/Wikidata/OSM engines, Tor engines off). Restart after changes:
+  `docker compose restart searxng`.
+- Internal only: bound to 127.0.0.1:8888, on the server also reachable as
+  `http://searxng:8080` from the prod Odoo network
+  (`docker-compose.server.yml`). It has no rate limiter, so never publish it.
+- The secret `searxng/searxng.env` is not committed.
+- Needs about 400 MB disk (image) and 100 MB RAM; no data, no index. A search
+  takes about 1-4 seconds; it asks DuckDuckGo, Google, Bing and other engines
+  and merges their results, so a single engine may block it at times.
+
+Odoo uses it through the system parameter
+`bulletin_board_flyer_loader.searxng_url`: `http://127.0.0.1:8888` in
+development, `http://searxng:8080` on the server. Without the parameter the
+Flyer Loader searches through the AI proxy again.
+
 ## Container registry
 
 Private registry for our own images (`registry:2`) with a web UI
