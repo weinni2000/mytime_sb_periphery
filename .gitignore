@@ -13,3 +13,6 @@ sitewarm/.bin/
 sitewarm/sitewarm.env
 sitewarm/reports/
 sitewarm/.run.lock
+
+# server-only compose settings (COMPOSE_FILE); untracked files block gitaggregate
+.env
